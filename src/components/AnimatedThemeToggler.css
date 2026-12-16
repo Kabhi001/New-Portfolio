@@ -1,0 +1,31 @@
+.theme-toggler {
+  background: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  color: var(--text-primary);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  margin-left: 1rem;
+}
+
+.theme-toggler:hover {
+  background: rgba(128, 128, 128, 0.1);
+  transform: scale(1.05);
+}
+
+.sun-icon, .moon-icon {
+  transition: transform var(--transition-normal);
+}
+
+.theme-toggler:hover .sun-icon {
+  transform: rotate(45deg);
+}
+
+.theme-toggler:hover .moon-icon {
+  transform: rotate(-15deg);
+}

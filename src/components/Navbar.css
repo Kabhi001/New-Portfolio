@@ -1,0 +1,152 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+  transition: all var(--transition-normal);
+}
+
+.navbar.scrolled {
+  height: 70px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  z-index: 1001;
+}
+
+/* Slide Tabs Container */
+.slide-tabs-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.slide-tab {
+  position: relative;
+  z-index: 10;
+  display: block;
+}
+
+.slide-tab a {
+  display: block;
+  cursor: pointer;
+  padding: 0.5rem 1.2rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  transition: color var(--transition-fast);
+}
+
+.slide-tab a:hover {
+  color: white; /* The cursor handles the background, we just keep text bright */
+}
+
+.slide-cursor {
+  position: absolute;
+  z-index: 0;
+  height: calc(100% - 0.5rem);
+  top: 0.25rem;
+  border-radius: 9999px;
+  background: var(--accent-color);
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+}
+
+/* Hamburger Button Styles */
+.mobile-menu-toggle {
+  display: none;
+  z-index: 1001;
+}
+
+.hamburger-btn {
+  position: relative;
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hamburger-line {
+  position: absolute;
+  height: 2px;
+  background-color: white;
+}
+
+.top-line, .middle-line {
+  width: 24px;
+}
+
+.bottom-line {
+  width: 12px;
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .slide-tabs-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--bg-color);
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 0;
+    padding: 0;
+    border: none;
+    transform: translateY(-100%);
+    transition: transform var(--transition-normal);
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .slide-tabs-container.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .slide-tab {
+    margin: 1rem 0;
+  }
+
+  .slide-tab a {
+    font-size: 1.5rem;
+    padding: 1rem 2rem;
+  }
+  
+  /* Hide the sliding cursor on mobile since it behaves vertically and is meant for row layout */
+  .slide-cursor {
+    display: none;
+  }
+}

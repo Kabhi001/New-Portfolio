@@ -1,0 +1,15 @@
+.footer {
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.footer-quote {
+  font-family: var(--font-body);
+  font-size: clamp(0.7rem, 2.5vw, 1.1rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin: 0 auto;
+  line-height: 1.6;
+  white-space: nowrap;
+}
