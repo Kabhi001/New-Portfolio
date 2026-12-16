@@ -148,6 +148,9 @@ const Navbar = ({ theme, setTheme }) => {
           <Tab setPosition={setPosition} href="#about" onClick={handleLinkClick}>About</Tab>
           <Tab setPosition={setPosition} href="#skills" onClick={handleLinkClick}>Skills</Tab>
           <Tab setPosition={setPosition} href="#projects" onClick={handleLinkClick}>Projects</Tab>
+          <Tab setPosition={setPosition} href="#education" onClick={handleLinkClick}>Education</Tab>
+          <Tab setPosition={setPosition} href="#achievements" onClick={handleLinkClick}>Achievements</Tab>
+          <Tab setPosition={setPosition} href="#certificates" onClick={handleLinkClick}>Certificates</Tab>
           <Tab setPosition={setPosition} href="#contact" onClick={handleLinkClick}>Contact</Tab>
           
           <Cursor position={position} />

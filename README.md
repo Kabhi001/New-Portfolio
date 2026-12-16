@@ -1,16 +1,34 @@
-# React + Vite
+# Personal Portfolio — Abhishek Kumar
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern, interactive personal portfolio built with **React** and **Vite**, featuring a 3D physics-enabled ID card (`@react-three/fiber` & `@react-three/rapier`), light/dark theme toggle, particle background, and sections for **About**, **Skills**, **Projects**, **Education**, **Achievements**, **Certificates**, and **Contact**.
 
-Currently, two official plugins are available:
+## Getting Started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Build for production:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run build
+```
 
-## Expanding the Oxlint configuration
+## Contact Form Architecture (How Email Delivery Works)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Since this portfolio is a static React + Vite frontend with no custom backend or SMTP server—and browsers can't open raw SMTP connections directly—it integrates a serverless form-to-email API (**Web3Forms**) in `src/components/Contact.jsx`.
+
+When a user submits the form:
+1. React validates the controlled inputs (`name`, `email`, `message`) on the client.
+2. It sends an async `POST` JSON request (`https://api.web3forms.com/submit`) via `fetch` with a 10-second `AbortController` timeout so the UI never hangs on slow or blocked networks.
+3. The submit button is disabled with a `SENDING...` state during the request to prevent duplicate submissions.
+4. Accessible inline success or error feedback is rendered using `role="status"` and `aria-live="polite"`.
+
+### Environment Setup
+
+To use your own Web3Forms key locally, create a `.env.local` file in the project root:
+
+```env
+VITE_WEB3FORMS_KEY=your_web3forms_access_key
+```
